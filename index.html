@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The New Org Chart: How AI is Reshaping Companies</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ee;
+    --surface: #ffffff;
+    --surface2: #edeae5;
+    --border: #d8d3cc;
+    --accent: #2d6a2d;
+    --accent2: #b85c00;
+    --accent3: #006688;
+    --text: #1a1a18;
+    --text-muted: #5a5750;
+    --text-dim: #9a9590;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 0 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '2026';
+    position: absolute;
+    right: -1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    color: #e0dbd4;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 560px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .meta {
+    margin-top: 2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Intro */
+  .intro {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .intro p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 700px;
+  }
+
+  .intro p + p { margin-top: 1rem; }
+
+  .highlight {
+    color: var(--text);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Spectrum bar */
+  .spectrum-section {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .spectrum-bar {
+    display: flex;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+    gap: 3px;
+  }
+
+  .spectrum-bar div {
+    flex: 1;
+    border-radius: 3px;
+  }
+
+  .s1 { background: var(--accent); }
+  .s2 { background: var(--accent2); }
+  .s3 { background: var(--accent3); }
+  .s4 { background: #aaa; }
+
+  .spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+  }
+
+  /* Cards */
+  .cards-section {
+    padding: 3rem 0;
+  }
+
+  .tier-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  .tier-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .tier-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .tier-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem 2rem 1.8rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: #b8b3ac; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-company {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .card-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 0.3rem;
+  }
+
+  .badge-radical { color: var(--accent); border-color: var(--accent); }
+  .badge-active { color: var(--accent2); border-color: var(--accent2); }
+  .badge-mainstream { color: var(--accent3); border-color: var(--accent3); }
+  .badge-predicted { color: #888; border-color: #555; }
+
+  .card-tagline {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .card-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .card-col h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .pros h4 { color: var(--accent); }
+  .cons h4 { color: #e05a5a; }
+
+  .card-col ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card-col ul li {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .card-col ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-dim);
+  }
+
+  .card-source {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+  }
+
+  .card-source a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .card-source a:hover { color: var(--text-muted); }
+
+  .verdict {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: #2d6a2d;
+    background: #f0f7f0;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Summary table */
+  .summary-section {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .summary-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-align: left;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  tr:hover td { background: var(--surface); }
+
+  td:first-child {
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 500;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
+    header::after { font-size: 8rem; opacity: 0.5; }
+    h1 { font-size: 2rem; }
+  }
+
+  /* Fade-in animation */
+  .card {
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.1s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="tag">Organizational Design × AI</div>
+    <h1>The New Org Chart</h1>
+    <p class="subtitle">How companies are rethinking structure, hierarchy, and coordination in the age of AI — from radical experiments to incremental flattening.</p>
+    <p class="meta">Compiled May 2026 &nbsp;·&nbsp; Sources: Sequoia / Block, MIT Technology Review, Fortune, McKinsey, Gartner, PwC</p>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="container">
+    <p>For two thousand years, organizational hierarchy has existed for one reason: <span class="highlight">humans can only manage three to eight people effectively.</span> This "span of control" constraint forced every company into layered pyramids — from Roman legions to modern banks.</p>
+    <p>AI is the first technology that can genuinely perform the information-routing function that hierarchy exists to provide. The question is no longer whether companies will change, but <span class="highlight">how radically</span>. The approaches below span a wide spectrum.</p>
+  </div>
+</section>
+
+<section class="spectrum-section">
+  <div class="container">
+    <p class="section-label">Radicalism Spectrum</p>
+    <div class="spectrum-bar">
+      <div class="s1"></div>
+      <div class="s2"></div>
+      <div class="s3"></div>
+      <div class="s4"></div>
+    </div>
+    <div class="spectrum-labels">
+      <span style="color: var(--accent)">Rebuild the org logic</span>
+      <span style="color: var(--accent2)">Active restructuring</span>
+      <span style="color: var(--accent3)">Optimize existing</span>
+      <span>Predicted trend</span>
+    </div>
+  </div>
+</section>
+
+<section class="cards-section">
+  <div class="container">
+
+    <!-- TIER 1 -->
+    <div class="tier-header">
+      <div class="tier-dot" style="background: var(--accent)"></div>
+      <span class="tier-title">Tier 1 — Rebuild the Organizational Logic</span>
+      <div class="tier-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-company">Block</div>
+        <div class="card-badge badge-radical">Most Radical</div>
+      </div>
+      <p class="card-tagline">"A company organized as an intelligence, not a hierarchy."</p>
+      <p class="card-desc">Block (parent of Square and Cash App) argues that hierarchy exists only because humans were the only available information-routing mechanism. Their vision: replace the hierarchy itself with two AI "world models" — one tracking internal company operations, one tracking customer financial behavior from both sides of millions of transactions. The org collapses to three roles: ICs (deep specialists), DRIs (Directly Responsible Individuals who own outcomes), and player-coaches (who build and develop people). No permanent middle management layer.</p>
+      <div class="verdict">"The question was never whether you needed layers. The question was whether humans were the only option for what those layers do. They aren't anymore."</div>
+      <div class="card-grid">
+        <div class="card-col pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Philosophically coherent — addresses root cause, not symptoms</li>
+            <li>Unique data advantage (buyer + seller side of transactions)</li>
+            <li>Remote-first culture already makes work machine-readable</li>
+            <li>Could compound into a structural speed advantage</li>
+          </ul>
+        </div>
+        <div class="card-col cons">
+          <h4>Risks</h4>
+          <ul>
+            <li>Unproven at scale — Block admits "parts will break before they work"</li>
+            <li>Requires extraordinary data quality and model accuracy</li>
+            <li>Ethics, novel situations, and trust dynamics still need humans</li>
+            <li>Heavy PR framing — hard to separate reality from vision</li>
+          </ul>
+        </div>
+      </div>
+      <p class="card-source">Source: <a href="https://www.sequoiacap.com/article/block-org-design/" target="_blank">Sequoia Capital — "Block: Rethinking Org Design" (2026)</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-company">Moonshot AI <span style="font-family: 'IBM Plex Sans'; font-size: 0.85rem; font-weight: 300; color: var(--text-muted)">(月之暗面)</span></div>
+        <div class="card-badge badge-radical">Radical</div>
+      </div>
+      <p class="card-tagline">"300+ people. No departments. No levels. No OKRs."</p>
+      <p class="card-desc">Chinese AI company Moonshot operates with radical flatness: no formal departments, no job levels, no OKRs, no KPIs. Unlike Block, the logic is less about AI replacing coordination and more about removing the coordination overhead entirely in a fast-moving AI-native team. It works partly because the team is small and highly self-selecting.</p>
+      <div class="card-grid">
+        <div class="card-col pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Eliminates bureaucratic overhead at the source</li>
+            <li>High autonomy attracts strong self-directed talent</li>
+            <li>Fast decisions, no political layer</li>
+          </ul>
+        </div>
+        <div class="card-col cons">
+          <h4>Risks</h4>
+          <ul>
+            <li>Unproven beyond ~300 people (same failure mode as Valve)</li>
+            <li>Hidden power structures tend to form anyway</li>
+            <li>No formal accountability can mean dropped balls</li>
+          </ul>
+        </div>
+      </div>
+      <p class="card-source">Source: <a href="https://news.futunn.com/en/post/70958220/" target="_blank">Futunn — "Will middle management be replaced by AI?" (April 2026)</a></p>
+    </div>
+
+    <!-- TIER 2 -->
+    <div class="tier-header">
+      <div class="tier-dot" style="background: var(--accent2)"></div>
+      <span class="tier-title">Tier 2 — Active Restructuring</span>
+      <div class="tier-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-company">Amazon</div>
+        <div class="card-badge badge-active">Active</div>
+      </div>
+      <p class="card-tagline">"Increase the ratio of ICs to managers by at least 15%."</p>
+      <p class="card-desc">CEO Andy Jassy issued a mandate in late 2024 requiring every organization to raise the individual contributor–to–manager ratio by at least 15% by end of Q1 2025. The goal: remove layers, flatten the structure, push decision-making closer to the front lines. Amazon, Microsoft, Meta, and Google collectively eliminated tens of thousands of middle-management positions in 2024.</p>
+      <div class="card-grid">
+        <div class="card-col pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Concrete, measurable mandate — not just theory</li>
+            <li>Faster decisions, clearer ownership</li>
+            <li>Reduced coordination cost at scale</li>
+          </ul>
+        </div>
+        <div class="card-col cons">
+          <h4>Risks</h4>
+          <ul>
+            <li>Doesn't replace what middle managers did — just removes them</li>
+            <li>ICs absorb more ambiguity without support structure</li>
+            <li>Risk of losing institutional knowledge and mentorship</li>
+          </ul>
+        </div>
+      </div>
+      <p class="card-source">Source: <a href="https://www.fortune.com/2025/08/07/ai-corporate-org-chart-workplace-agents-flattening" target="_blank">Fortune — "AI is upending the corporate org chart" (Aug 2025)</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-company">Moderna</div>
+        <div class="card-badge badge-active">Active</div>
+      </div>
+      <p class="card-tagline">"HR and tech under one roof. One AI-first leader."</p>
+      <p class="card-desc">Moderna merged its HR and technology functions under a single Chief People and Digital Officer — a structural signal that talent strategy and AI infrastructure are now the same problem. Separately, an unnamed AI-first healthcare company replaced a team of 10 software engineers with a 3-person unit that oversees AI agents, illustrating what "talent density" can mean in practice.</p>
+      <div class="card-grid">
+        <div class="card-col pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Eliminates silos between people strategy and tech infrastructure</li>
+            <li>Forces real AI integration, not just tooling</li>
+            <li>Dramatic headcount efficiency in execution roles</li>
+          </ul>
+        </div>
+        <div class="card-col cons">
+          <h4>Risks</h4>
+          <ul>
+            <li>Compressed teams create single points of failure</li>
+            <li>Works in AI-native contexts; harder in legacy industries</li>
+          </ul>
+        </div>
+      </div>
+      <p class="card-source">Source: <a href="https://www.fortune.com/2025/08/07/ai-corporate-org-chart-workplace-agents-flattening" target="_blank">Fortune — "AI is upending the corporate org chart" (Aug 2025)</a></p>
+    </div>
+
+    <!-- TIER 3 -->
+    <div class="tier-header">
+      <div class="tier-dot" style="background: var(--accent3)"></div>
+      <span class="tier-title">Tier 3 — Optimize the Existing Structure</span>
+      <div class="tier-line"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-company">PwC / McKinsey Consensus</div>
+        <div class="card-badge badge-mainstream">Mainstream</div>
+      </div>
+      <p class="card-tagline">"Technology delivers 20% of the value. Redesigning work delivers 80%."</p>
+      <p class="card-desc">The dominant consulting view is more conservative: AI should automate routine tasks so people can focus on higher-value work, but the hierarchy itself remains. McKinsey found that 51% of organizations report AI is already reducing their need for entry-level roles. Gartner predicts that by 2026, 20% of organizations will use AI to eliminate more than half of their current middle management positions — significant, but still within the existing organizational logic.</p>
+      <div class="card-grid">
+        <div class="card-col pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Lower execution risk — change is incremental</li>
+            <li>Compatible with regulatory and compliance cultures</li>
+            <li>Backed by large-scale empirical data</li>
+          </ul>
+        </div>
+        <div class="card-col cons">
+          <h4>Risks</h4>
+          <ul>
+            <li>Treats symptoms, not root cause</li>
+            <li>Companies taking this path may be outpaced by those rebuilding from scratch</li>
+            <li>80/20 insight is correct but hard to operationalize</li>
+          </ul>
+        </div>
+      </div>
+      <p class="card-source">Sources: <a href="https://www.pwc.com/us/en/tech-effect/ai-analytics/ai-predictions.html" target="_blank">PwC AI Predictions 2026</a> · <a href="https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-organization-blog/how-ai-is-and-isnt-changing-the-future-of-work" target="_blank">McKinsey Future of Work (April 2026)</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-company">MIT / Agentic AI View</div>
+        <div class="card-badge badge-mainstream">Academic</div>
+      </div>
+      <p class="card-tagline">"Managers won't disappear. Their job will transform."</p>
+      <p class="card-desc">MIT Technology Review argues that as AI agents handle execution and coordination tasks, managers will shift toward managing hybrid human-AI teams — navigating trust, explainability, psychological safety, and status dynamics in ways no model can yet do. For agentic AI to deliver real benefits, it can't be layered onto existing operations; it requires systems-level redesign.</p>
+      <div class="card-grid">
+        <div class="card-col pros">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Recognizes irreducible human judgment in complex situations</li>
+            <li>Nuanced — doesn't conflate "flatten" with "eliminate"</li>
+            <li>Applicable across industries, not just tech</li>
+          </ul>
+        </div>
+        <div class="card-col cons">
+          <h4>Risks</h4>
+          <ul>
+            <li>May underestimate how fast AI capabilities are expanding</li>
+            <li>"Transform the manager" is vague — what does this look like in practice?</li>
+          </ul>
+        </div>
+      </div>
+      <p class="card-source">Source: <a href="https://www.technologyreview.com/2026/05/26/1137584/rethinking-organizational-design-in-the-age-of-agentic-ai/" target="_blank">MIT Technology Review — "Rethinking org design in the age of agentic AI" (May 2026)</a></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Summary Table -->
+<section class="summary-section">
+  <div class="container">
+    <h2>At a Glance</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Company / View</th>
+          <th>Core Bet</th>
+          <th>Radicalism</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Block</td>
+          <td>AI replaces the hierarchy itself</td>
+          <td><span class="dot" style="background: var(--accent)"></span>Highest</td>
+          <td>Early experiment</td>
+        </tr>
+        <tr>
+          <td>Moonshot AI</td>
+          <td>Radical flatness, no formal structure</td>
+          <td><span class="dot" style="background: var(--accent)"></span>Highest</td>
+          <td>Live at ~300 people</td>
+        </tr>
+        <tr>
+          <td>Amazon / Big Tech</td>
+          <td>Cut middle management, raise IC ratio</td>
+          <td><span class="dot" style="background: var(--accent2)"></span>High</td>
+          <td>Active restructuring</td>
+        </tr>
+        <tr>
+          <td>Moderna</td>
+          <td>Merge functions, compress teams around AI agents</td>
+          <td><span class="dot" style="background: var(--accent2)"></span>High</td>
+          <td>Implemented</td>
+        </tr>
+        <tr>
+          <td>PwC / McKinsey</td>
+          <td>Automate tasks, keep hierarchy, redesign workflows</td>
+          <td><span class="dot" style="background: var(--accent3)"></span>Moderate</td>
+          <td>Dominant practice</td>
+        </tr>
+        <tr>
+          <td>MIT / Academic</td>
+          <td>Managers evolve to manage human-AI teams</td>
+          <td><span class="dot" style="background: var(--accent3)"></span>Moderate</td>
+          <td>Theoretical framework</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Compiled from publicly available sources · May 2026<br>
+    Block / Sequoia · MIT Technology Review · Fortune · McKinsey · PwC · Gartner · Futunn</p>
+  </div>
+</footer>
+
+</body>
+</html>
